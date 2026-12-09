@@ -454,3 +454,51 @@ var tm; new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(build,300
 
 ;
 (function(){function S(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}function D(k,p){var x=document.createElement(k);if(p)x.className=p;return x}function B(){var c=document.querySelector('.page-content.user-content');if(!c||c.dataset.bf)return;var K=[].slice.call(c.children);if(K.length<6)return;var L=[],u=null,I=[],st=0;K.forEach(function(e){var t=(e.textContent||'').trim().replace(/\s+/g,' ');if(e.tagName=='H1')return;var q=t.indexOf('¿')==0&&/\?$/.test(t)&&t.length<170;var h=!q&&((!!e.querySelector('strong')&&/:$/.test(t)&&t.length<70)||(/^H[2-4]$/.test(e.tagName)&&!!t));if(h){u={t:t.replace(/:$/,''),q:[],f:[]};L.push(u);st=1;return}if(!st){if(t)I.push(e);return}if(q){u.q.push({t:t,a:[]});return}if(!t&&!e.querySelector('img'))return;if(u.q.length)u.q[u.q.length-1].a.push(e);else u.f.push(e)});if(L.length<2)return;var w=D('div','blur-faq');if(I.length){var ip=D('div','blur-faq__i');I.forEach(function(e){ip.appendChild(e)});w.appendChild(ip)}var nv=D('div','blur-faq__n');w.appendChild(nv);L.forEach(function(s){var id='faq-'+S(s.t);var a=D('a');a.href='#'+id;a.textContent=s.t.charAt(0)+s.t.slice(1).toLowerCase();nv.appendChild(a);var sc=D('section','blur-faq__s');sc.id=id;var h2=D('h2');h2.textContent=s.t;sc.appendChild(h2);if(s.f.length){var fd=D('div','blur-faq__f');s.f.forEach(function(e){fd.appendChild(e)});sc.appendChild(fd)}s.q.forEach(function(it){var d=D('div','blur-faq__q'),b=D('button'),an=D('div','blur-faq__a'),nn=D('div');b.type='button';b.textContent=it.t;it.a.forEach(function(e){nn.appendChild(e)});an.appendChild(nn);d.appendChild(b);d.appendChild(an);sc.appendChild(d);b.addEventListener('click',function(){var o=d.classList.contains('o');[].slice.call(w.querySelectorAll('.blur-faq__q.o')).forEach(function(z){z.classList.remove('o');z.querySelector('.blur-faq__a').style.maxHeight='0px'});if(!o){d.classList.add('o');an.style.maxHeight=an.scrollHeight+'px'}})});w.appendChild(sc)});[].slice.call(nv.children).forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();var el=document.getElementById(a.getAttribute('href').slice(1));if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-110,behavior:'smooth'})})});window.addEventListener('resize',function(){var o=w.querySelector('.blur-faq__q.o');if(o){var an=o.querySelector('.blur-faq__a');an.style.maxHeight=an.scrollHeight+'px'}});c.dataset.bf=1;c.innerHTML='';c.appendChild(w)}function G(){if(/faqs/i.test(location.pathname)){document.body.classList.add('blur-faqpg');B()}}if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',G);else G();setTimeout(G,600);setTimeout(G,1800)})();
+
+;
+
+/* BLUR - Contador envío en el día (corte 13 h, lun a vie, hora Argentina) */
+(function(){
+var CORTE=13;
+/* Feriados nacionales (AAAA-MM-DD): esos días no hay envío. Sumá los trasladables cuando se confirmen. */
+var FERIADOS=['2026-12-25','2027-01-01','2027-02-08','2027-02-09','2027-03-24','2027-03-26','2027-04-02','2027-05-01','2027-05-25','2027-06-20','2027-07-09','2027-12-08','2027-12-25'];
+var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function ahoraAR(){
+var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+return new Date(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);
+}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function habil(d){var w=d.getDay();return w>0&&w<6&&FERIADOS.indexOf(iso(d))<0;}
+function sig(d){var n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);while(!habil(n)){n.setDate(n.getDate()+1);}return n;}
+function dd(n){return ('0'+n).slice(-2);}
+function estado(){
+var a=ahoraAR();
+if(habil(a)&&a.getHours()<CORTE){
+var f=new Date(a.getFullYear(),a.getMonth(),a.getDate(),CORTE,0,0),s=Math.max(0,Math.floor((f-a)/1000));
+return {hoy:true,t:'Comprá antes de las 13 h y te llega HOY',c:dd(Math.floor(s/3600))+':'+dd(Math.floor(s%3600/60))+':'+dd(s%60)};
+}
+var n=sig(a),m=new Date(a.getFullYear(),a.getMonth(),a.getDate()+1);
+var cuando=(iso(n)===iso(m))?'MAÑANA':'el '+DIAS[n.getDay()];
+return {hoy:false,t:'Comprá ahora y te llega '+cuando};
+}
+var box,timer;
+function pintar(){
+if(!box) return;
+var e=estado();
+box.classList.toggle('is-hoy',e.hoy);
+box.querySelector('.blur-today__t').textContent=e.t;
+box.querySelector('.blur-today__s').innerHTML=e.hoy?'Envío en el día · CABA y GBA · Quedan <b>'+e.c+'</b>':'Envío en el día · CABA y GBA · Pedidos antes de las 13 h';
+}
+function init(){
+var form=document.querySelector('#product_form'); if(!form) return;
+var buy=form.querySelector('.buy-button-container input, .buy-button-container .btn, input.cart'); if(!buy) return;
+var anchor=buy.closest('.product-actions')||buy.closest('.buy-button-container')||buy;
+if(form.querySelector('.blur-today')) return;
+box=document.createElement('div'); box.className='blur-today';
+box.innerHTML='<span class="blur-today__dot"></span><div class="blur-today__txt"><div class="blur-today__t"></div><div class="blur-today__s"></div></div>';
+anchor.parentNode.insertBefore(box,anchor);
+pintar(); clearInterval(timer); timer=setInterval(pintar,1000);
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+setTimeout(init,800);
+})();
