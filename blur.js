@@ -222,25 +222,7 @@ var tm; new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,250);
 
 ;
 
-(function(){
-var saved=null;
-function apply(){
-var sec=document.querySelector(".section-slideshow"); if(!sec) return;
-var cont=sec.querySelector(".swiper-container"); var sw=cont&&cont.swiper; if(!sw) return;
-var reals=cont.querySelectorAll(".swiper-slide:not(.swiper-slide-duplicate)");
-var desktop=window.innerWidth>=768;
-if(desktop&&reals.length>1){
-saved=reals[1].outerHTML;
-try{sw.removeSlide([1]);}catch(e){}
-} else if(!desktop&&reals.length===1&&saved){
-try{sw.appendSlide(saved);}catch(e){}
-}
-}
-if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",apply);}else{apply();}
-window.addEventListener("load",apply);
-var rt; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(apply,350);});
-var tm; new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(apply,300);}).observe(document.documentElement,{childList:true,subtree:true});
-})();
+/* (quitado: antes dejaba un solo banner en computadora) */
 
 ;
 
@@ -507,9 +489,9 @@ setTimeout(init,800);
 
 ;
 
-/* BLUR - Banner principal en celular estilo historias: barras de progreso + avance automático */
+/* BLUR - Banner principal estilo historias (celular y computadora): barras de progreso + avance automático */
 (function(){
-var DUR=5000, mq=window.matchMedia('(max-width:767px)'), raf=0;
+var DUR=5000, raf=0;
 function parts(){
 var sec=document.querySelector('.section-slideshow'); if(!sec) return null;
 var cont=sec.querySelector('.swiper-container'); var sw=cont&&cont.swiper; if(!sw) return null;
@@ -531,7 +513,6 @@ raf=requestAnimationFrame(tick);
 function setup(){
 var p=parts(); if(!p) return;
 var bars=p.cont.querySelector('.blur-story');
-if(!mq.matches){ if(bars){ bars.remove(); cancelAnimationFrame(raf); } p.sec.classList.remove('blur-story-on'); return; }
 var n=p.cont.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length; if(!n) return;
 p.sec.classList.add('blur-story-on');
 if(bars&&bars.children.length===n) return;
