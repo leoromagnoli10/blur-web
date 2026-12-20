@@ -528,3 +528,20 @@ window.addEventListener('load',setup);
 var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(setup,300);});
 var tm; new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(setup,300);}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+;
+
+/* BLUR - Banner: precargar todas las fotos del carrusel (evita el instante en blanco al pasar de diapositiva) */
+(function(){
+function pre(){
+var sec=document.querySelector('.section-slideshow'); if(!sec) return;
+sec.querySelectorAll('img[data-srcset],img[data-src]').forEach(function(i){
+if(i.getAttribute('data-srcset')){i.setAttribute('srcset',i.getAttribute('data-srcset'));i.removeAttribute('data-srcset');}
+if(i.getAttribute('data-src')){i.setAttribute('src',i.getAttribute('data-src'));i.removeAttribute('data-src');}
+i.classList.remove('swiper-lazy'); i.classList.add('swiper-lazy-loaded');
+});
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',pre);}else{pre();}
+window.addEventListener('load',pre);
+var tm; new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(pre,150);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
