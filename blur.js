@@ -504,3 +504,46 @@ pintar(); clearInterval(timer); timer=setInterval(pintar,1000);
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 setTimeout(init,800);
 })();
+
+;
+
+/* BLUR - Banner principal en celular estilo historias: barras de progreso + avance automático */
+(function(){
+var DUR=5000, mq=window.matchMedia('(max-width:767px)'), raf=0;
+function parts(){
+var sec=document.querySelector('.section-slideshow'); if(!sec) return null;
+var cont=sec.querySelector('.swiper-container'); var sw=cont&&cont.swiper; if(!sw) return null;
+return {sec:sec,cont:cont,sw:sw};
+}
+function go(){
+var p=parts(); if(!p) return; var bars=p.cont.querySelector('.blur-story'); if(!bars) return;
+cancelAnimationFrame(raf);
+var spans=bars.children, idx=(p.sw.realIndex||0)%spans.length;
+for(var i=0;i<spans.length;i++){ spans[i].firstChild.style.width=(i<idx?'100%':'0%'); }
+if(spans.length<2){ spans[0].firstChild.style.width='100%'; return; }
+var t0=performance.now();
+function tick(now){
+var k=Math.min(1,Math.max(0,(now-t0)/DUR)); spans[idx].firstChild.style.width=(k*100)+'%';
+if(k<1){ raf=requestAnimationFrame(tick); } else { p.sw.slideNext(); }
+}
+raf=requestAnimationFrame(tick);
+}
+function setup(){
+var p=parts(); if(!p) return;
+var bars=p.cont.querySelector('.blur-story');
+if(!mq.matches){ if(bars){ bars.remove(); cancelAnimationFrame(raf); } p.sec.classList.remove('blur-story-on'); return; }
+var n=p.cont.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)').length; if(!n) return;
+p.sec.classList.add('blur-story-on');
+if(bars&&bars.children.length===n) return;
+if(bars) bars.remove();
+bars=document.createElement('div'); bars.className='blur-story';
+for(var i=0;i<n;i++){ var s=document.createElement('span'); s.appendChild(document.createElement('i')); bars.appendChild(s); }
+p.cont.appendChild(bars);
+if(!p.cont.dataset.blurStory){ p.cont.dataset.blurStory='1'; p.sw.on('slideChange',go); }
+go();
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',setup);}else{setup();}
+window.addEventListener('load',setup);
+var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(setup,300);});
+var tm; new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(setup,300);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
