@@ -339,9 +339,11 @@ jogging:{n:"Jogging",s:["S","M","L","XL"],c:["Cintura","Largo","Rodilla"],m:[[34
 shorts:{n:"Corte baggy",s:["S","M","L","XL"],c:["Largo","Cintura"],m:[[53,"36-42"],[54,"38-44"],[55,"40-46"],[56,"42-48"]],b:"short"},
 polomc:{n:"Polo manga corta",s:["1","2","3"],c:["Largo","Ancho","Manga"],m:[[66,60,47],[70,64,48],[74,68,49]],b:"three",w:0.7},
 poloml:{n:"Polo manga larga",s:["1","2","3"],c:["Largo","Ancho"],m:[[63,52],[66,54],[70,56]],b:"three",w:0.7},
-shirt:{n:"Fit intermedio",s:["1","2","3"],c:["Largo","Ancho"],m:[[60,58],[62,60],[64,62]],b:"three",w:0.7}
+shirt:{n:"Fit intermedio",s:["1","2","3"],c:["Largo","Ancho"],m:[[60,58],[62,60],[64,62]],b:"three",w:0.7},
+musculosa:{n:"Musculosa ranglan",s:["S","M","L","XL"],c:["Largo","Ancho"],m:[[66,60],[68,62],[70,64],[72,66]],b:"top"},
+crest:{n:"Bermuda baggy",s:["S","M","L","XL"],c:["Cintura","Largo","Ap. pierna"],m:[["38-48",54,36],["40-50",56,37],["42-52",58,38],["44-54",60,39]],b:"short"}
 };
-var MAP=[["paisley-monogram-tee","regular"],["lettering-tee","regular"],["icon-tee","regular"],["do-your-thing-tee","regular"],["tartan-monogram-tee","regular"],["more-life-tee","boxy"],["birds-tee","boxy"],["blue-camo-waffle-tee","waffle"],["stitches-hoodie","hoodie"],["gothic-purple-zip","zipg"],["zip-hoodie-btw","zipb"],["stitches-pants","jogging"],["jogging-btw","jogging"],["baggy-shorts","shorts"],["emblem-white-polo","polomc"],["emblem-black-polo","polomc"],["everyday-heat","poloml"],["signature-zip-shirt","shirt"]];
+var MAP=[["paisley-monogram-tee","regular"],["lettering-tee","regular"],["icon-tee","regular"],["do-your-thing-tee","regular"],["tartan-monogram-tee","regular"],["more-life-tee","boxy"],["birds-tee","boxy"],["blue-camo-waffle-tee","waffle"],["stitches-hoodie","hoodie"],["gothic-purple-zip","zipg"],["zip-hoodie-btw","zipb"],["stitches-pants","jogging"],["jogging-btw","jogging"],["baggy-shorts","shorts"],["emblem-white-polo","polomc"],["emblem-black-polo","polomc"],["everyday-heat","poloml"],["signature-zip-shirt","shirt"],["sleeveless-ranglan-shirt","musculosa"],["crest-shorts","crest"]];
 function tableFor(){var p=decodeURIComponent(location.pathname);for(var i=0;i<MAP.length;i++){if(p.indexOf(MAP[i][0])>-1)return T[MAP[i][1]];}return null;}
 function bands(b){
 if(b==="pant")return [[0,169,0.75],[170,174,1.25],[175,179,1.718],[180,184,2.462],[185,250,2.95]];
