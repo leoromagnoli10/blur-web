@@ -200,3 +200,8 @@ h1,h2,h3,h4,.heading-block,.product-name,.footer-menu-title,.blur-news__t{font-f
 .blur-story-on .media-content .heading-block{text-align:center !important;width:100%}
 .blur-story-on .media-content .btn{margin-left:auto;margin-right:auto}
 }
+
+/* BLUR - "¿Cuál es mi talle?": arriba a la derecha, en la línea de "TALLE:", y los círculos de talle en una fila abajo (Ipanema 2) */
+.product-detail-variants-group:has(.blur-sizebtn){flex-wrap:wrap !important;align-items:center !important;row-gap:14px !important;column-gap:12px !important}
+.product-detail-variants-group:has(.blur-sizebtn) .blur-sizebtn{position:static !important;margin:0 0 0 auto !important;font-size:13px;line-height:1.2;padding:4px 0 !important}
+.product-detail-variants-group:has(.blur-sizebtn) .btn-variants-group{display:flex !important;flex-wrap:wrap;gap:10px;flex:0 0 100%;order:3}
